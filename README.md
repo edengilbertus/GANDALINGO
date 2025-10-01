@@ -1,50 +1,144 @@
-# Welcome to your Expo app 👋
+# GANDALINGO 🇺🇬
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A beautiful, minimalist Luganda language learning app built with React Native and Expo. Learn Luganda (the primary language of Uganda's Buganda kingdom) through interactive lessons, quizzes, and progress tracking.
 
-## Get started
+## 🌟 Features
 
-1. Install dependencies
+### Learn Section
+- **Structured Lessons**: Organized by difficulty (Beginner, Intermediate, Advanced)
+- **Rich Content**: Vocabulary, phrases, and pronunciation guides
+- **Categories**: Basics, People, Daily Life, Grammar, and Culture
+- **Audio Support**: Pronunciation guides for every word and phrase
 
-   ```bash
-   npm install
-   ```
+### Practice Section
+- **Interactive Quizzes**: Multiple choice and translation exercises
+- **Instant Feedback**: Explanations for correct and incorrect answers
+- **Progress Tracking**: See your quiz scores and improvement over time
 
-2. Start the app
+### Progress Tracking
+- **Statistics Dashboard**: Track your streak, points, and level
+- **Achievements**: Unlock badges as you learn
+- **Activity Feed**: Review your recent learning activities
+- **Visual Progress**: Bar charts showing lesson completion
 
-   ```bash
-   npx expo start
-   ```
+## 📱 Screens
 
-In the output, you'll find options to open the app in a
+1. **Learn (Home)** - Browse all lessons organized by difficulty level
+2. **Lesson Detail** - Study vocabulary and phrases with pronunciations
+3. **Quiz** - Practice what you've learned with interactive questions
+4. **Progress** - View your stats, achievements, and recent activity
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🎨 Design
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Inspired by minimalist e-commerce design, featuring:
+- **Custom Icon System**: Hand-crafted icons built with React Native (no emojis!)
+- Warm beige/cream color palette (#E8DFD4 background)
+- Clean typography with clear hierarchy
+- Card-based layouts for content
+- Subtle borders and shadows
+- Accessible contrast ratios
 
-## Get a fresh project
+## 🚀 Getting Started
 
-When you're ready, run:
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or bun
+- Expo Go app (for mobile testing)
+
+### Installation
 
 ```bash
-npm run reset-project
+# Install dependencies
+npm install
+# or
+bun install
+
+# Start the development server
+npm start
+# or
+bun start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Running the App
 
-## Learn more
+- **iOS Simulator**: Press `i` in the terminal
+- **Android Emulator**: Press `a` in the terminal
+- **Web Browser**: Press `w` in the terminal
+- **Physical Device**: Scan the QR code with Expo Go app
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📚 Luganda Content
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The app includes lessons covering:
 
-## Join the community
+### Beginner
+- Greetings (Wasuze otya nno, Osiibye otya, etc.)
+- Numbers (Emu, Bbiri, Ssatu...)
+- Family (Taata, Maama, Mwana...)
 
-Join our community of developers creating universal apps.
+### Intermediate
+- Food & Dining (Matooke, Posho, Emmere...)
+- Common Verbs (Okugenda, Okujja, Okulya...)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Advanced
+- Cultural Expressions
+- Complex phrases and idioms
+
+## 🛠 Tech Stack
+
+- **Framework**: React Native with Expo
+- **Navigation**: Expo Router (file-based routing)
+- **Language**: TypeScript
+- **Styling**: StyleSheet (React Native)
+- **Icons**: SF Symbols via expo-symbols
+
+## 📂 Project Structure
+
+```
+GANDALINGO/
+├── app/
+│   ├── (tabs)/
+│   │   ├── index.tsx          # Learn/Home screen
+│   │   └── explore.tsx        # Progress screen
+│   ├── lesson/[id].tsx        # Dynamic lesson detail
+│   ├── quiz/[id].tsx          # Dynamic quiz screen
+│   └── _layout.tsx            # Root layout with theme
+├── constants/
+│   └── luganda-data.ts        # All lesson data
+├── components/
+│   └── ui/                    # Reusable UI components
+└── assets/                    # Images and fonts
+```
+
+## 🎯 Future Enhancements
+
+- [ ] Audio playback for pronunciations
+- [ ] Spaced repetition system
+- [ ] Offline support
+- [ ] Social features (leaderboards, friends)
+- [ ] More lesson content
+- [ ] Speaking practice with voice recognition
+- [ ] Daily challenges
+- [ ] Push notifications for streak reminders
+- [ ] Dark mode support
+
+## 🤝 Contributing
+
+Contributions are welcome! Areas that need help:
+- Adding more Luganda lessons and vocabulary
+- Audio recordings by native speakers
+- UI/UX improvements
+- Bug fixes and performance optimizations
+
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 🙏 Acknowledgments
+
+- Luganda language content curated with respect to Buganda culture
+- Design inspired by minimalist mobile UI patterns
+- Built with React Native and Expo for cross-platform compatibility
+
+---
+
+**Webale nnyo!** (Thank you very much!) 🎉

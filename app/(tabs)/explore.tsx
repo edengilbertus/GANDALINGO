@@ -1,112 +1,341 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import { LESSONS } from '@/constants/luganda-data';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-export default function TabTwoScreen() {
+export default function ProgressScreen() {
+  // Mock progress data - in a real app this would come from storage/database
+  const completedLessons = 2;
+  const totalLessons = LESSONS.length;
+  const currentStreak = 5;
+  const totalPoints = 850;
+  const level = 3;
+
+  const achievements = [
+    { id: 1, name: 'First Steps', icon: 'star.fill', unlocked: true, description: 'Complete your first lesson' },
+    { id: 2, name: 'Word Master', icon: 'book.fill', unlocked: true, description: 'Learn 50 words' },
+    { id: 3, name: 'Streak Keeper', icon: 'flame.fill', unlocked: true, description: '5 day streak' },
+    { id: 4, name: 'Perfect Score', icon: 'checkmark.seal.fill', unlocked: false, description: 'Get 100% on a quiz' },
+    { id: 5, name: 'Dedicated', icon: 'calendar', unlocked: false, description: '30 day streak' },
+    { id: 6, name: 'Polyglot', icon: 'globe', unlocked: false, description: 'Complete all lessons' },
+  ];
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>Progress</Text>
+          <Text style={styles.verticalTitle}>*STATS*</Text>
+        </View>
+      </View>
+
+      <View style={styles.titleDivider} />
+
+      {/* Stats Grid */}
+      <View style={styles.statsGrid}>
+        <View style={styles.statCard}>
+          <IconSymbol name="flame.fill" size={32} color="#E85D2D" />
+          <Text style={styles.statValue}>{currentStreak}</Text>
+          <Text style={styles.statLabel}>Day Streak</Text>
+        </View>
+
+        <View style={styles.statCard}>
+          <IconSymbol name="star.fill" size={32} color="#F4C430" />
+          <Text style={styles.statValue}>{totalPoints}</Text>
+          <Text style={styles.statLabel}>Points</Text>
+        </View>
+
+        <View style={styles.statCard}>
+          <IconSymbol name="chart.bar.fill" size={32} color="#4A7C59" />
+          <Text style={styles.statValue}>Level {level}</Text>
+          <Text style={styles.statLabel}>Current Level</Text>
+        </View>
+      </View>
+
+      {/* Progress Section */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>LEARNING PROGRESS</Text>
+        <View style={styles.divider} />
+        
+        <View style={styles.progressCard}>
+          <View style={styles.progressHeader}>
+            <Text style={styles.progressLabel}>Lessons Completed</Text>
+            <Text style={styles.progressValue}>{completedLessons}/{totalLessons}</Text>
+          </View>
+          <View style={styles.progressBar}>
+            <View 
+              style={[
+                styles.progressFill, 
+                { width: `${(completedLessons / totalLessons) * 100}%` }
+              ]} 
+            />
+          </View>
+        </View>
+
+        <View style={styles.progressCard}>
+          <View style={styles.progressHeader}>
+            <Text style={styles.progressLabel}>Next Level</Text>
+            <Text style={styles.progressValue}>{totalPoints}/1000</Text>
+          </View>
+          <View style={styles.progressBar}>
+            <View 
+              style={[
+                styles.progressFill, 
+                { width: `${(totalPoints / 1000) * 100}%` }
+              ]} 
+            />
+          </View>
+        </View>
+      </View>
+
+      {/* Achievements Section */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>ACHIEVEMENTS</Text>
+        <View style={styles.divider} />
+        
+        <View style={styles.achievementsGrid}>
+          {achievements.map(achievement => (
+            <View 
+              key={achievement.id} 
+              style={[
+                styles.achievementCard,
+                !achievement.unlocked && styles.achievementLocked
+              ]}
+            >
+              <IconSymbol 
+                name={achievement.icon as any} 
+                size={40} 
+                color={achievement.unlocked ? '#6B5D4F' : '#C4B5A0'} 
+              />
+              <Text style={[
+                styles.achievementName,
+                !achievement.unlocked && styles.achievementNameLocked
+              ]}>
+                {achievement.name}
+              </Text>
+              <Text style={styles.achievementDescription}>
+                {achievement.description}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* Recent Activity */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>RECENT ACTIVITY</Text>
+        <View style={styles.divider} />
+        
+        <View style={styles.activityList}>
+          <View style={styles.activityItem}>
+            <View style={styles.activityIcon}>
+              <IconSymbol name="checkmark.circle.fill" size={24} color="#4A7C59" />
+            </View>
+            <View style={styles.activityContent}>
+              <Text style={styles.activityTitle}>Completed "Greetings" lesson</Text>
+              <Text style={styles.activityTime}>2 hours ago</Text>
+            </View>
+          </View>
+
+          <View style={styles.activityItem}>
+            <View style={styles.activityIcon}>
+              <IconSymbol name="star.fill" size={24} color="#F4C430" />
+            </View>
+            <View style={styles.activityContent}>
+              <Text style={styles.activityTitle}>Earned 150 points</Text>
+              <Text style={styles.activityTime}>Yesterday</Text>
+            </View>
+          </View>
+
+          <View style={styles.activityItem}>
+            <View style={styles.activityIcon}>
+              <IconSymbol name="flame.fill" size={24} color="#E85D2D" />
+            </View>
+            <View style={styles.activityContent}>
+              <Text style={styles.activityTitle}>5 day streak achieved!</Text>
+              <Text style={styles.activityTime}>Yesterday</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.footer} />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#E8DFD4',
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 12,
   },
   titleContainer: {
     flexDirection: 'row',
-    gap: 8,
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: '400',
+    color: '#2B2B2B',
+    letterSpacing: 0,
+  },
+  verticalTitle: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#2B2B2B',
+    letterSpacing: 1.5,
+  },
+  titleDivider: {
+    height: 1,
+    backgroundColor: '#2B2B2B',
+    marginHorizontal: 20,
+    marginBottom: 24,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    paddingHorizontal: 24,
+    gap: 12,
+    marginBottom: 32,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: '#F5EFE7',
+    padding: 20,
+    borderRadius: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#D4C4B0',
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#2B2B2B',
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  statLabel: {
+    fontSize: 11,
+    color: '#6B5D4F',
+    textAlign: 'center',
+  },
+  section: {
+    paddingHorizontal: 24,
+    marginBottom: 32,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#2B2B2B',
+    letterSpacing: 1,
+    marginBottom: 8,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#C4B5A0',
+    marginBottom: 16,
+  },
+  progressCard: {
+    backgroundColor: '#F5EFE7',
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#D4C4B0',
+  },
+  progressHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  progressLabel: {
+    fontSize: 14,
+    color: '#6B5D4F',
+    fontWeight: '600',
+  },
+  progressValue: {
+    fontSize: 14,
+    color: '#2B2B2B',
+    fontWeight: '700',
+  },
+  progressBar: {
+    height: 8,
+    backgroundColor: '#E8DFD4',
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#4A7C59',
+  },
+  achievementsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  achievementCard: {
+    width: '48%',
+    backgroundColor: '#F5EFE7',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#D4C4B0',
+  },
+  achievementLocked: {
+    opacity: 0.5,
+  },
+  achievementName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#2B2B2B',
+    marginTop: 8,
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  achievementNameLocked: {
+    color: '#8B7D6B',
+  },
+  achievementDescription: {
+    fontSize: 11,
+    color: '#6B5D4F',
+    textAlign: 'center',
+    lineHeight: 16,
+  },
+  activityList: {
+    gap: 12,
+  },
+  activityItem: {
+    flexDirection: 'row',
+    backgroundColor: '#F5EFE7',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#D4C4B0',
+  },
+  activityIcon: {
+    marginRight: 12,
+  },
+  activityContent: {
+    flex: 1,
+  },
+  activityTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#2B2B2B',
+    marginBottom: 4,
+  },
+  activityTime: {
+    fontSize: 12,
+    color: '#6B5D4F',
+  },
+  footer: {
+    height: 40,
   },
 });
