@@ -27,6 +27,8 @@ const SPACING = 20;
 interface OnboardingSlide {
   id: string;
   title: string;
+  lugandaTitle?: string;
+  englishTitle?: string;
   description: string;
   icon: React.ComponentType<{ size: number; color: string }>;
   color: string;
@@ -36,7 +38,7 @@ const slides: OnboardingSlide[] = [
   {
     id: '1',
     title: 'Gyebaleko! Jambo!',
-    description: 'Welcome to Gandalingo! Learn Luganda through interactive lessons and engaging exercises.',
+    description: '', // Custom rendering in component
     icon: GreetingsIcon,
     color: '#4A7C59',
   },
@@ -126,7 +128,7 @@ const CardItem = ({ item, index, animatedIndex }: CardItemProps) => {
   });
 
   return (
-    <Animated.View style={[styles.card, animatedStyle, { backgroundColor: item.color + '15' }]}>
+    <Animated.View style={[styles.card, animatedStyle]}>
       <View style={styles.iconContainer}>
         <IconComponent size={120} color={item.color} />
       </View>
@@ -198,7 +200,19 @@ export default function OnboardingScreen() {
       {/* Text Content Below Cards */}
       <View style={styles.textContainer}>
         <Text style={styles.title}>{currentSlide.title}</Text>
-        <Text style={styles.description}>{currentSlide.description}</Text>
+        {currentSlide.id === '1' ? (
+          <View>
+            <Text style={styles.description}>
+              Tukwaniliza ku Gandalingo! Yiga Olulimi Oluganda ng'oyita mu njigiriza eyomulembe ne ekisasayizi ezomulembe.
+            </Text>
+            <Text style={styles.title}>Hello!</Text>
+            <Text style={styles.description}>
+              Welcome to Gandalingo! Learn Luganda through interactive lessons and engaging exercises.
+            </Text>
+          </View>
+        ) : (
+          <Text style={styles.description}>{currentSlide.description}</Text>
+        )}
       </View>
 
       {/* Pagination Dots */}
@@ -269,6 +283,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#FFFFFF',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
