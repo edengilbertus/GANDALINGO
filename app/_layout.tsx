@@ -1,6 +1,7 @@
 import { ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
 // Custom theme for Gandalingo
@@ -35,27 +36,32 @@ const GandalingoTheme = {
 };
 
 export const unstable_settings = {
-  anchor: '(tabs)',
+  initialRouteName: 'index',
 };
 
 export default function RootLayout() {
   return (
-    <ThemeProvider value={GandalingoTheme}>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: '#E8DFD4' },
-          headerTintColor: '#2B2B2B',
-          headerShadowVisible: false,
-        }}
-      >
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={GandalingoTheme}>
+        <Stack
+          screenOptions={{
+            headerStyle: { backgroundColor: '#E8DFD4' },
+            headerTintColor: '#2B2B2B',
+            headerShadowVisible: false,
+          }}
+        >
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        <Stack.Screen name="name-input" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'About' }} />
         <Stack.Screen name="lesson/[id]" options={{ headerShown: true }} />
         <Stack.Screen name="quiz/[id]" options={{ headerShown: true }} />
         <Stack.Screen name="search" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="categories" options={{ headerShown: false }} />
-      </Stack>
-      <StatusBar style="dark" />
-    </ThemeProvider>
+        </Stack>
+        <StatusBar style="dark" />
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

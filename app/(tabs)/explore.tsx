@@ -1,22 +1,101 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { LESSONS } from '@/constants/luganda-data';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { formatTimeAgo, getUserName, getUserProgress, logoutUser, UserProgress } from '@/utils/progress-storage';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+// Helper function to get icon config for activity type
+function getActivityIcon(type: string): { icon: string; color: string } {
+  switch (type) {
+    case 'lesson_completed':
+      return { icon: 'checkmark.circle.fill', color: '#4A7C59' };
+    case 'points_earned':
+      return { icon: 'star.fill', color: '#F4C430' };
+    case 'streak_achieved':
+      return { icon: 'flame.fill', color: '#E85D2D' };
+    case 'achievement_unlocked':
+      return { icon: 'trophy.fill', color: '#C17B5C' };
+    default:
+      return { icon: 'circle.fill', color: '#8B7D6B' };
+  }
+}
 
 export default function ProgressScreen() {
-  // Mock progress data - in a real app this would come from storage/database
-  const completedLessons = 2;
+  const router = useRouter();
+  const [progress, setProgress] = useState<UserProgress | null>(null);
+  const [userName, setUserName] = useState<string>('');
+  const [loading, setLoading] = useState(true);
+
+  // Load progress data when screen comes into focus
+  useFocusEffect(
+    useCallback(() => {
+      loadProgressData();
+    }, [])
+  );
+
+  const loadProgressData = async () => {
+    try {
+      const [progressData, name] = await Promise.all([
+        getUserProgress(),
+        getUserName(),
+      ]);
+      setProgress(progressData);
+      setUserName(name);
+    } catch (error) {
+      console.error('Error loading progress:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Logout',
+      'Are you sure you want to logout? All your progress will be lost and cannot be recovered.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await logoutUser();
+              router.replace('/onboarding');
+            } catch (error) {
+              console.error('Error logging out:', error);
+              Alert.alert('Error', 'Failed to logout. Please try again.');
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  if (loading || !progress) {
+    return (
+      <View style={[styles.container, styles.centerContent]}>
+        <Text style={styles.loadingText}>Loading your progress...</Text>
+      </View>
+    );
+  }
+
+  const completedLessons = progress.completedLessons.length;
   const totalLessons = LESSONS.length;
-  const currentStreak = 5;
-  const totalPoints = 850;
-  const level = 3;
+  const currentStreak = progress.currentStreak;
+  const totalPoints = progress.totalPoints;
+  const level = progress.level;
 
   const achievements = [
-    { id: 1, name: 'First Steps', icon: 'star.fill', unlocked: true, description: 'Complete your first lesson' },
-    { id: 2, name: 'Word Master', icon: 'book.fill', unlocked: true, description: 'Learn 50 words' },
-    { id: 3, name: 'Streak Keeper', icon: 'flame.fill', unlocked: true, description: '5 day streak' },
-    { id: 4, name: 'Perfect Score', icon: 'checkmark.seal.fill', unlocked: false, description: 'Get 100% on a quiz' },
-    { id: 5, name: 'Dedicated', icon: 'calendar', unlocked: false, description: '30 day streak' },
-    { id: 6, name: 'Polyglot', icon: 'globe', unlocked: false, description: 'Complete all lessons' },
+    { id: 'first_steps', name: 'First Steps', icon: 'star.fill', unlocked: progress.achievements.includes('first_steps'), description: 'Complete your first lesson' },
+    { id: 'word_master', name: 'Word Master', icon: 'book.fill', unlocked: progress.achievements.includes('word_master'), description: 'Learn 50 words' },
+    { id: 'streak_5', name: 'Streak Keeper', icon: 'flame.fill', unlocked: progress.achievements.includes('streak_5'), description: '5 day streak' },
+    { id: 'perfect_score', name: 'Perfect Score', icon: 'checkmark.seal.fill', unlocked: progress.achievements.includes('perfect_score'), description: 'Get 100% on a quiz' },
+    { id: 'streak_30', name: 'Dedicated', icon: 'calendar', unlocked: progress.achievements.includes('streak_30'), description: '30 day streak' },
+    { id: 'polyglot', name: 'Polyglot', icon: 'globe', unlocked: progress.achievements.includes('polyglot'), description: 'Complete all lessons' },
   ];
 
   return (
@@ -24,8 +103,14 @@ export default function ProgressScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>Progress</Text>
-          <Text style={styles.verticalTitle}>*STATS*</Text>
+          <View>
+            <Text style={styles.title}>Progress</Text>
+            {userName && <Text style={styles.userName}>Welcome back, {userName}!</Text>}
+          </View>
+          <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
+            <IconSymbol name="rectangle.portrait.and.arrow.right" size={20} color="#E85D2D" />
+            <Text style={styles.logoutText}>Logout</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -127,35 +212,28 @@ export default function ProgressScreen() {
         <View style={styles.divider} />
         
         <View style={styles.activityList}>
-          <View style={styles.activityItem}>
-            <View style={styles.activityIcon}>
-              <IconSymbol name="checkmark.circle.fill" size={24} color="#4A7C59" />
+          {progress.activityHistory.length > 0 ? (
+            progress.activityHistory.slice(0, 10).map((activity) => {
+              const iconConfig = getActivityIcon(activity.type);
+              return (
+                <View key={activity.id} style={styles.activityItem}>
+                  <View style={styles.activityIcon}>
+                    <IconSymbol name={iconConfig.icon as any} size={24} color={iconConfig.color} />
+                  </View>
+                  <View style={styles.activityContent}>
+                    <Text style={styles.activityTitle}>{activity.title}</Text>
+                    <Text style={styles.activityTime}>{formatTimeAgo(activity.timestamp)}</Text>
+                  </View>
+                </View>
+              );
+            })
+          ) : (
+            <View style={styles.emptyState}>
+              <IconSymbol name="clock" size={48} color="#C4B5A0" />
+              <Text style={styles.emptyStateText}>No activity yet</Text>
+              <Text style={styles.emptyStateSubtext}>Complete lessons to see your progress here!</Text>
             </View>
-            <View style={styles.activityContent}>
-              <Text style={styles.activityTitle}>Completed "Greetings" lesson</Text>
-              <Text style={styles.activityTime}>2 hours ago</Text>
-            </View>
-          </View>
-
-          <View style={styles.activityItem}>
-            <View style={styles.activityIcon}>
-              <IconSymbol name="star.fill" size={24} color="#F4C430" />
-            </View>
-            <View style={styles.activityContent}>
-              <Text style={styles.activityTitle}>Earned 150 points</Text>
-              <Text style={styles.activityTime}>Yesterday</Text>
-            </View>
-          </View>
-
-          <View style={styles.activityItem}>
-            <View style={styles.activityIcon}>
-              <IconSymbol name="flame.fill" size={24} color="#E85D2D" />
-            </View>
-            <View style={styles.activityContent}>
-              <Text style={styles.activityTitle}>5 day streak achieved!</Text>
-              <Text style={styles.activityTime}>Yesterday</Text>
-            </View>
-          </View>
+          )}
         </View>
       </View>
 
@@ -334,6 +412,52 @@ const styles = StyleSheet.create({
   activityTime: {
     fontSize: 12,
     color: '#6B5D4F',
+  },
+  centerContent: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 16,
+    color: '#6B5D4F',
+    fontWeight: '600',
+  },
+  userName: {
+    fontSize: 14,
+    color: '#6B5D4F',
+    marginTop: 4,
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#F5EFE7',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E85D2D',
+  },
+  logoutText: {
+    fontSize: 12,
+    color: '#E85D2D',
+    fontWeight: '600',
+  },
+  emptyState: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyStateText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#6B5D4F',
+    marginTop: 16,
+  },
+  emptyStateSubtext: {
+    fontSize: 14,
+    color: '#8B7D6B',
+    marginTop: 4,
+    textAlign: 'center',
   },
   footer: {
     height: 40,
