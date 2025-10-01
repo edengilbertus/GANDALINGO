@@ -1,4 +1,4 @@
-import { CultureIcon, FamilyIcon, GreetingsIcon, NumbersIcon } from '@/components/lesson-icons';
+import { CultureIcon, FamilyIcon, GreetingsIcon } from '@/components/lesson-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -7,7 +7,7 @@ import {
     StyleSheet,
     Text,
     TouchableOpacity,
-    View,
+    View
 } from 'react-native';
 import Animated, {
     Extrapolation,
@@ -30,7 +30,8 @@ interface OnboardingSlide {
   lugandaTitle?: string;
   englishTitle?: string;
   description: string;
-  icon: React.ComponentType<{ size: number; color: string }>;
+  icon?: React.ComponentType<{ size: number; color: string }>;
+  image?: any; // For custom images
   color: string;
 }
 
@@ -46,7 +47,7 @@ const slides: OnboardingSlide[] = [
     id: '2',
     title: 'Learn at Your Pace',
     description: 'Start with the basics or jump to advanced topics. Track your progress as you master Luganda.',
-    icon: NumbersIcon,
+    image: require('@/assets/images/building.png'),
     color: '#C17B5C',
   },
   {
@@ -72,8 +73,6 @@ interface CardItemProps {
 }
 
 const CardItem = ({ item, index, animatedIndex }: CardItemProps) => {
-  const IconComponent = item.icon;
-
   const animatedStyle = useAnimatedStyle(() => {
     const position = index - animatedIndex.value;
     
@@ -129,9 +128,17 @@ const CardItem = ({ item, index, animatedIndex }: CardItemProps) => {
 
   return (
     <Animated.View style={[styles.card, animatedStyle]}>
-      <View style={styles.iconContainer}>
-        <IconComponent size={120} color={item.color} />
-      </View>
+      {item.image ? (
+        <Animated.Image 
+          source={item.image} 
+          style={styles.cardImage}
+          resizeMode="cover"
+        />
+      ) : item.icon ? (
+        <View style={styles.iconContainer}>
+          <item.icon size={120} color={item.color} />
+        </View>
+      ) : null}
     </Animated.View>
   );
 };
@@ -292,6 +299,11 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     marginBottom: 0,
+  },
+  cardImage: {
+    width: 280,
+    height: 280,
+    borderRadius: 24,
   },
   textContainer: {
     paddingHorizontal: 40,
