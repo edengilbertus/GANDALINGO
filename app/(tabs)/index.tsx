@@ -1,98 +1,173 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { LessonIcons, LessonIconType } from '@/components/lesson-icons';
+import { IconSymbol } from '@/components/ui/icon-symbol';
+import { LESSONS } from '@/constants/luganda-data';
 import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Pressable style={styles.backButton}>
+          <IconSymbol name="chevron.left" size={24} color="#2B2B2B" />
+        </Pressable>
+        <View style={styles.headerRight}>
+          <Link href="/search" asChild>
+            <Pressable style={styles.iconButton}>
+              <IconSymbol name="magnifyingglass" size={22} color="#2B2B2B" />
+            </Pressable>
+          </Link>
+        </View>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Title */}
+      <View style={styles.titleContainer}>
+        <Text style={styles.title}>Lessons</Text>
+        <Text style={styles.verticalTitle}>*SOCIETY*</Text>
+      </View>
+
+      <View style={styles.titleDivider} />
+
+      {/* Lessons List */}
+      <View style={styles.lessonsList}>
+        {LESSONS.map((lesson, index) => {
+          const IconComponent = LessonIcons[lesson.icon as LessonIconType];
+          return (
+            <View key={lesson.id}>
+              <Link href={`/lesson/${lesson.id}`} asChild>
+                <Pressable style={styles.lessonRow}>
+                  <View style={styles.lessonLeft}>
+                    <View style={{ width: 40, height: 40, justifyContent: 'center', alignItems: 'center' }}>
+                      {IconComponent && <IconComponent size={40} color="#2B2B2B" />}
+                    </View>
+                    <View style={styles.lessonInfo}>
+                      <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                      <Text style={styles.lessonCategory}>{lesson.category}</Text>
+                    </View>
+                  </View>
+                  <View style={styles.lessonRight}>
+                    <View style={styles.levelBadge}>
+                      <Text style={styles.levelBadgeText}>{lesson.level.charAt(0).toUpperCase()}</Text>
+                    </View>
+                    <IconSymbol name="chevron.right" size={18} color="#8B7D6B" />
+                  </View>
+                </Pressable>
+              </Link>
+              {index < LESSONS.length - 1 && <View style={styles.divider} />}
+            </View>
+          );
+        })}
+      </View>
+
+      <View style={styles.footer} />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: '#E8DFD4',
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 16,
+  },
+  backButton: {
+    padding: 4,
+  },
+  headerRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 12,
   },
-  stepContainer: {
-    gap: 8,
+  iconButton: {
+    padding: 4,
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: '400',
+    color: '#2B2B2B',
+    letterSpacing: 0,
+  },
+  verticalTitle: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#2B2B2B',
+    letterSpacing: 1.5,
+    writingDirection: 'ltr',
+  },
+  titleDivider: {
+    height: 1,
+    backgroundColor: '#2B2B2B',
+    marginHorizontal: 20,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  lessonsList: {
+    paddingHorizontal: 20,
+  },
+  lessonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 20,
+  },
+  lessonLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    gap: 16,
+  },
+  // iconContainer removed - replaced by inline wrapper for SVG scaling
+  lessonInfo: {
+    flex: 1,
+  },
+  lessonTitle: {
+    fontSize: 16,
+    fontWeight: '400',
+    color: '#2B2B2B',
+    marginBottom: 4,
+  },
+  lessonCategory: {
+    fontSize: 13,
+    color: '#6B5D4F',
+  },
+  lessonRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  levelBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#D4C4B0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  levelBadgeText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#2B2B2B',
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#D4C4B0',
+    marginLeft: 72,
+  },
+  footer: {
+    height: 40,
   },
 });
