@@ -128,17 +128,17 @@ const CardItem = ({ item, index, animatedIndex }: CardItemProps) => {
 
   return (
     <Animated.View style={[styles.card, animatedStyle]}>
-      {item.image ? (
-        <Animated.Image 
-          source={item.image} 
-          style={styles.cardImage}
-          resizeMode="cover"
-        />
-      ) : item.icon ? (
-        <View style={styles.iconContainer}>
+      <View style={styles.iconContainer}>
+        {item.image ? (
+          <Animated.Image 
+            source={item.image} 
+            style={styles.cardImage}
+            resizeMode="cover"
+          />
+        ) : item.icon ? (
           <item.icon size={120} color={item.color} />
-        </View>
-      ) : null}
+        ) : null}
+      </View>
     </Animated.View>
   );
 };
@@ -299,11 +299,14 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     marginBottom: 0,
+    width: '100%',
+    height: '100%',
+    overflow: 'hidden',
+    borderRadius: 24,
   },
   cardImage: {
-    width: 280,
-    height: 280,
-    borderRadius: 24,
+    width: '100%',
+    height: '100%',
   },
   textContainer: {
     paddingHorizontal: 40,
