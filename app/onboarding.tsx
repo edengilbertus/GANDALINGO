@@ -1,4 +1,4 @@
-import { CultureIcon, FamilyIcon, GreetingsIcon } from '@/components/lesson-icons';
+import { CultureIcon, FamilyIcon } from '@/components/lesson-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -40,7 +40,7 @@ const slides: OnboardingSlide[] = [
     id: '1',
     title: 'Gyebaleko! Jambo!',
     description: '', // Custom rendering in component
-    icon: GreetingsIcon,
+    image: require('@/assets/images/wankaaci.png'),
     color: '#4A7C59',
   },
   {
@@ -303,6 +303,8 @@ const styles = StyleSheet.create({
     height: '100%',
     overflow: 'hidden',
     borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   cardImage: {
     width: '100%',
