@@ -33,7 +33,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Lessons',
-          tabBarIcon: ({ color }) => <NavLessonsIcon size={28} color={color as string} />,
+          tabBarIcon: ({ color }) => <NavLessonsIcon size={48} color={color as string} />,
         }}
       />
       <Tabs.Screen
