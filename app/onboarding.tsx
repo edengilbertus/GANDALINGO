@@ -1,4 +1,4 @@
-import { CultureIcon, FamilyIcon } from '@/components/lesson-icons';
+import { CultureIcon } from '@/components/lesson-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -9,9 +9,11 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
     Extrapolation,
     interpolate,
+    runOnJS,
     SharedValue,
     useAnimatedStyle,
     useSharedValue,
@@ -54,7 +56,7 @@ const slides: OnboardingSlide[] = [
     id: '3',
     title: 'Build Vocabulary',
     description: 'Learn essential words and phrases for everyday conversations with native speakers.',
-    icon: FamilyIcon,
+    image: require('@/assets/images/cathedral.png'),
     color: '#7B8FA3',
   },
   {
@@ -186,26 +188,41 @@ export default function OnboardingScreen() {
     }
   };
 
+  // Swipe gesture
+  const panGesture = Gesture.Pan()
+    .onEnd((event) => {
+      'worklet';
+      const swipeThreshold = 50;
+      if (event.translationX < -swipeThreshold) {
+        // Swipe left - go to next
+        runOnJS(goToNext)();
+      } else if (event.translationX > swipeThreshold) {
+        // Swipe right - go to previous
+        runOnJS(goToPrevious)();
+      }
+    });
+
   const currentSlide = slides[currentIndex];
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Cards Container */}
-      <View style={styles.cardsContainer}>
-        <View style={styles.cardStack}>
-          {slides.map((item, index) => (
-            <CardItem
-              key={item.id}
-              item={item}
-              index={index}
-              animatedIndex={animatedIndex}
-            />
-          ))}
+    <GestureDetector gesture={panGesture}>
+      <SafeAreaView style={styles.container}>
+        {/* Cards Container */}
+        <View style={styles.cardsContainer}>
+          <View style={styles.cardStack}>
+            {slides.map((item, index) => (
+              <CardItem
+                key={item.id}
+                item={item}
+                index={index}
+                animatedIndex={animatedIndex}
+              />
+            ))}
+          </View>
         </View>
-      </View>
 
-      {/* Text Content Below Cards */}
-      <View style={styles.textContainer}>
+        {/* Text Content Below Cards */}
+        <View style={styles.textContainer}>
         <Text style={styles.title}>{currentSlide.title}</Text>
         {currentSlide.id === '1' ? (
           <View>
@@ -245,16 +262,9 @@ export default function OnboardingScreen() {
             <TouchableOpacity onPress={skip} style={styles.skipButton}>
               <Text style={styles.skipText}>Skip</Text>
             </TouchableOpacity>
-            <View style={styles.navigationButtons}>
-              {currentIndex > 0 && (
-                <TouchableOpacity onPress={goToPrevious} style={styles.prevButton}>
-                  <Text style={styles.prevText}>←</Text>
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={goToNext} style={styles.nextButton}>
-                <Text style={styles.nextText}>Next</Text>
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity onPress={goToNext} style={styles.nextButton}>
+              <Text style={styles.nextText}>Next</Text>
+            </TouchableOpacity>
           </>
         ) : (
           <TouchableOpacity onPress={completeOnboarding} style={styles.getStartedButton}>
@@ -263,6 +273,7 @@ export default function OnboardingScreen() {
         )}
       </View>
     </SafeAreaView>
+    </GestureDetector>
   );
 }
 
