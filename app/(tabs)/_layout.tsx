@@ -2,9 +2,9 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import NavLessonsIcon from '@/components/nav-lessons-icon';
+import NavProgressIcon from '@/components/nav-progress-icon';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -18,9 +18,9 @@ export default function TabLayout() {
           backgroundColor: '#E8DFD4',
           borderTopColor: '#D4C4B0',
           borderTopWidth: 1,
-          height: 120,
-          paddingTop: 8,
-          paddingBottom: 28,
+          height: 70,
+          paddingTop: 5,
+          paddingBottom: 10,
         },
         headerShown: false,
         tabBarButton: HapticTab,
@@ -32,15 +32,15 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Lessons',
-          tabBarIcon: ({ color }) => <NavLessonsIcon size={112} color={color as string} />,
+          title: '',
+          tabBarIcon: ({ color }) => <NavLessonsIcon size={224} color={color as string} />,
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
           title: 'Progress',
-          tabBarIcon: ({ color }) => <IconSymbol size={24} name="chart.bar.fill" color={color} />,
+          tabBarIcon: ({ color }) => <NavProgressIcon size={224} color={color as string} />,
         }}
       />
     </Tabs>
