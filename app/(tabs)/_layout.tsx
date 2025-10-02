@@ -18,7 +18,7 @@ export default function TabLayout() {
           backgroundColor: '#E8DFD4',
           borderTopColor: '#D4C4B0',
           borderTopWidth: 1,
-          height: 100,
+          height: 120,
           paddingTop: 8,
           paddingBottom: 28,
         },
@@ -33,7 +33,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Lessons',
-          tabBarIcon: ({ color }) => <NavLessonsIcon size={56} color={color as string} />,
+          tabBarIcon: ({ color }) => <NavLessonsIcon size={112} color={color as string} />,
         }}
       />
       <Tabs.Screen
